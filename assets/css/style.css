@@ -1,0 +1,99 @@
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+
+body{
+    background:#0F172A;
+    color:white;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#111827;
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.sidebar h3{
+    color:#22C55E;
+    padding:20px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#1E293B;
+    color:#22C55E;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    padding:25px;
+}
+
+/* CARD */
+
+.stat-card{
+    background:#1E293B;
+    border-radius:20px;
+    padding:20px;
+    border:1px solid #334155;
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h6{
+    color:#94A3B8;
+}
+
+.stat-card h2{
+    color:white;
+}
+
+/* TABLE */
+
+.table-custom{
+    background:#1E293B;
+    color:white;
+}
+
+.table-custom th{
+    background:#22C55E;
+    color:white;
+}
+
+/* BUTTON */
+
+.btn-success{
+    background:#22C55E;
+    border:none;
+}
+
+/* FOTO */
+
+.foto-atlet{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+}
