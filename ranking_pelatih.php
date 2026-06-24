@@ -19,13 +19,34 @@ AMBIL DATA ATLET
 =======================
 */
 
-$data = mysqli_query($koneksi,"
-SELECT * FROM atlet
-WHERE c1_fisik > 0
-AND c2_skill > 0
-AND c3_taktik > 0
-AND c4_mental > 0
-");
+$kategori = '';
+
+if(isset($_GET['kategori'])){
+    $kategori = $_GET['kategori'];
+}
+
+if($kategori != ''){
+
+    $data = mysqli_query($koneksi,"
+    SELECT * FROM atlet
+    WHERE kategori_umur='$kategori'
+    AND c1_fisik > 0
+    AND c2_skill > 0
+    AND c3_taktik > 0
+    AND c4_mental > 0
+    ");
+
+}else{
+
+    $data = mysqli_query($koneksi,"
+    SELECT * FROM atlet
+    WHERE c1_fisik > 0
+    AND c2_skill > 0
+    AND c3_taktik > 0
+    AND c4_mental > 0
+    ");
+
+}
 
 $atlet=[];
 
@@ -268,6 +289,46 @@ body{
 🏆 Ranking TOPSIS Atlet
 </h2>
 
+<form method="GET" class="mb-4">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<select name="kategori" class="form-control">
+
+<option value="">Semua Kategori</option>
+
+<option value="U17"
+<?= ($kategori=='U17') ? 'selected' : '' ?>>
+U17
+</option>
+
+<option value="U23"
+<?= ($kategori=='U23') ? 'selected' : '' ?>>
+U23
+</option>
+
+<option value="Senior"
+<?= ($kategori=='Senior') ? 'selected' : '' ?>>
+Senior
+</option>
+
+</select>
+
+</div>
+
+<div class="col-md-2">
+
+<button type="submit" class="btn btn-success">
+Filter
+</button>
+
+</div>
+
+</div>
+
+</form>
 <div class="card-box">
 
 <div class="alert alert-success mb-4">
@@ -276,6 +337,15 @@ body{
 <b><?= $juara ?></b>
 
 </div>
+
+<div class="alert alert-info">
+
+Kategori :
+<b>
+<?= ($kategori=="") ? "Semua Kategori" : $kategori ?>
+</b>
+
+</div>  
 
 <div class="table-responsive">
 

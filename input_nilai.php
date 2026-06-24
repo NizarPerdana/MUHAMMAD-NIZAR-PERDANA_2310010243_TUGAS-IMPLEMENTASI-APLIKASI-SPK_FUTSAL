@@ -114,7 +114,7 @@ name="mental"
 class="form-control"
 required>
 
-</div>
+<div class="d-flex gap-2">
 
 <button
 type="submit"
@@ -125,9 +125,15 @@ Simpan Nilai
 
 </button>
 
-</form>
+<a
+href="dashboard_pelatih.php"
+class="btn btn-secondary">
 
-</div>
+Kembali
+
+</a>
+
+</div>  
 
 </div>
 
